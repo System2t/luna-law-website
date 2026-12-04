@@ -9,6 +9,10 @@ Leadership wants a lite CMS: firm leadership logging in to edit designated conte
 
 ## Decisions
 
+### 2026-12-03 — Kept by Atlas corner globe replaces the text credit
+**Decision:** The "Kept by Atlas" footer text credit (.hba) is replaced by the Atlas Kept corner globe (.kbg), copied byte for byte from atlaskept.com/kept-by-atlas-globe/ and placed as the last thing inside the full-width <footer> on every page. Its CSS sits unchanged at the end of styles.css; the link and its small tap script stay inline in each page because the script locates the link as its previous sibling. The footer bottom padding rose from 36px to 72px so no text runs into the globe's 56px corner square. The homepage footer's missing </div> on its second .section-wrap was closed so the globe sits directly in the footer.
+**Reason:** Requested by the site manager as the standard Atlas Kept credit. Copying the vendor block exactly keeps it identical to the source; the inline script is a deliberate, documented exception to the 2026-06 no-per-page-scripts rule (it only toggles a class on touch screens, and the link works without it).
+
 ### 2026-10-11 — Ask Luna article section paired with Instagram reels (renamed from "Insights")
 **Decision:** The article section launched earlier the same day as "Insights" is renamed "Ask Luna": folder and URLs move from insights/ to ask-luna/ (reel covers to assets/ask-luna/), and nav, drawer, footer, breadcrumbs, hub title, eyebrow, Blog schema name, llms.txt, and the /blog redirect all use the new name. The old /insights/ hub and article URLs 301 to their /ask-luna/ equivalents. Everything else in the entries below (static pages, click-to-load reel facade, cover posters, schema) is unchanged.
 **Reason:** Named "Ask Luna" to match the YouTube series and reel branding so site, YouTube, and Instagram share one name. The /insights/ URLs were live for several hours and are in the submitted sitemap history, so explicit 301s (not a catch-all) keep any shared or crawled links working.

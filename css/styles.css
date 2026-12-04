@@ -1134,19 +1134,28 @@ html{max-width:100vw;overflow-x:hidden}
 @media (max-width:860px){.team-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:540px){.team-grid{grid-template-columns:1fr}}
 
-/* ===== "KEPT BY ATLAS" FOOTER CREDIT (third-party block: do not restyle or rename) ===== */
-.hba{ --hba-g:1.2em; --hba-f:calc(var(--hba-g) * .634); display:inline-flex; align-items:baseline; gap:.5em; color:inherit; font:inherit; letter-spacing:inherit; text-transform:inherit; text-decoration:none; white-space:nowrap }
-.hba-icon{ position:relative; align-self:flex-end; flex:none; width:var(--hba-g); height:var(--hba-g); margin-bottom:.12em; clip-path:inset(-1.2em -.4em 0 -.4em) }
-.hba-lift{ position:absolute; left:0; top:0; display:block; transform:translateY(0) }
-.hba-icon svg{ display:block; width:var(--hba-g); overflow:visible; fill:none; stroke:currentColor; stroke-width:1; stroke-linecap:round; stroke-linejoin:round }
-.hba-icon svg *{ vector-effect:non-scaling-stroke }
-.hba-globe{ height:var(--hba-g) }
-.hba-fig{ height:var(--hba-f); opacity:0 }
-.hba-head{ fill:currentColor; stroke:none }
-.hba:hover .hba-lift, .hba:focus-visible .hba-lift{ transform:translateY(calc(var(--hba-f) * -1)) }
-.hba:hover .hba-fig, .hba:focus-visible .hba-fig{ opacity:1 }
-@media (prefers-reduced-motion:no-preference){
-  .hba-lift{ transition:transform .9s cubic-bezier(.2,.7,.1,1) }
-  .hba-fig{ transition:opacity .25s linear .6s }
-  .hba:hover .hba-fig, .hba:focus-visible .hba-fig{ transition-delay:0s }
-}
+/* ===== FOOTER: keep text clear of the Kept by Atlas corner globe (56px bottom-left square) ===== */
+.footer{padding-bottom:72px}
+
+/* ===== "KEPT BY ATLAS" CORNER GLOBE (third-party block, copied byte for byte from atlaskept.com/kept-by-atlas-globe/: do not restyle, rename, or edit) ===== */
+  .kbg{ --kbg-d:90px; --kbg-o:.5; --kbg-s:1; position:absolute; left:0; bottom:0; z-index:1; display:block; width:calc(var(--kbg-d) * .62); height:calc(var(--kbg-d) * .62); color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent }
+  .kbg-r{ --kbg-s:-1; left:auto; right:0 }
+  .kbg-w{ position:absolute; inset:0; overflow:hidden }
+  .kbg-w svg{ position:absolute; left:0; top:0; width:var(--kbg-d); height:var(--kbg-d); display:block; fill:none; stroke:currentColor; stroke-width:1; stroke-linecap:round; opacity:var(--kbg-o); transform:translate(calc(var(--kbg-s) * -60%),22%) }
+  .kbg-r .kbg-w svg{ left:auto; right:0 }
+  .kbg-w svg *{ vector-effect:non-scaling-stroke }
+  .kbg-li{ stroke-opacity:.45 }
+  .kbg-mi{ fill:currentColor; stroke:none }
+  .kbg-say{ position:absolute; left:calc(100% + 2px); bottom:8px; padding:5px 9px; border:1px solid; border-radius:2px; font:500 10px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; letter-spacing:.1em; text-transform:uppercase; white-space:nowrap; opacity:0; transform:translateX(calc(var(--kbg-s) * -6px)); pointer-events:none }
+  .kbg-r .kbg-say{ left:auto; right:calc(100% + 2px) }
+  .kbg:hover .kbg-w svg, .kbg:focus-visible .kbg-w svg, .kbg.kbg-open .kbg-w svg{ opacity:1; transform:translate(calc(var(--kbg-s) * -42%),4%) }
+  .kbg:hover .kbg-say, .kbg:focus-visible .kbg-say, .kbg.kbg-open .kbg-say{ opacity:.85; transform:none; pointer-events:auto }
+  .kbg-say::before{ content:""; position:absolute; left:-10px; right:-10px; top:-6px; bottom:-6px; z-index:-1 }
+  .kbg-say:hover{ opacity:1 }
+  .kbg:focus-visible{ outline:2px solid; outline-offset:-2px }
+  @media (prefers-reduced-motion:no-preference){
+    .kbg-w svg{ transition:transform .9s cubic-bezier(.2,.7,.1,1), opacity .6s cubic-bezier(.2,.7,.1,1) }
+    .kbg-say{ transition:opacity .4s cubic-bezier(.2,.7,.1,1), transform .7s cubic-bezier(.2,.7,.1,1) }
+  }
+  @media (max-width:719px){ .kbg{ --kbg-d:91px } }
+  @media print{ .kbg{ display:none } }
