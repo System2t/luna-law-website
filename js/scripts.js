@@ -73,7 +73,7 @@ if (pracList) {
     document.getElementById('pp-tag').textContent = d.tag;
     document.getElementById('pp-title').textContent = d.title;
     document.getElementById('pp-text').textContent = d.text;
-    if (window.innerWidth < 860) document.getElementById('prac-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (window.innerWidth < 860) document.getElementById('prac-panel').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
   });
   pracList.addEventListener('keydown', e => {
     const bs = [...document.querySelectorAll('.prac-btn')];

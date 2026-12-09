@@ -26,7 +26,8 @@ DNS is hosted on **AWS Route 53**. The zone also contains **Microsoft 365 email 
 ├── faq.html            Full FAQ page: static long-form Q&A (30 questions as <h3> + answer
 │                       under category headings; no accordion) + FAQPage JSON-LD schema
 │                       (the only FAQ schema on the site).
-├── privacy-terms.html  SMS privacy statement and terms of service.
+├── privacy-terms.html  SMS privacy statement and terms of service, and the Accessibility Statement
+│                       (h3#accessibility, last subsection of Terms & Conditions; scroll-margin-top:130px).
 ├── ask-luna/           Ask Luna hub (index.html, served at /ask-luna/) + one HTML file per
 │                       article. Pages in this folder use ROOT-RELATIVE paths (/css/, /js/,
 │                       /assets/, /about.html). Each article: BlogPosting + BreadcrumbList
@@ -73,7 +74,9 @@ DNS is hosted on **AWS Route 53**. The zone also contains **Microsoft 365 email 
 - `--void: #07080c` primary dark background · `--deep: #0b0d14` alternating section bg
 - `--surface: #10131d` card/panel · `--lift: #161a27` hover
 - `--gold: #b89144` primary accent · `--gold-lt: #d4ac62` lighter gold
-- `--text: #c9c3b5` body · `--muted: #6b6660` secondary · `--white: #faf8f4` headings
+- `--text: #c9c3b5` body · `--muted: #9a9390` secondary · `--white: #faf8f4` headings
+
+Readable text must be at least 4.5:1 against its background (WCAG 2.1 AA). White text is never below rgba(255,255,255,.5); only aria-hidden decoration may be fainter. Desktop nav links (.nav-links a) are .55.
 
 **Typography:** Display headings `Libre Baskerville` (serif); body/UI `Outfit` (sans); quotes/taglines only `Cormorant Garamond` (italic). Breakpoints: 860px and 600px.
 
@@ -172,6 +175,7 @@ Netlify handles submissions with no backend. Keep `data-netlify="true"`, `netlif
 - 404.html uses root-relative paths because it is served at arbitrary addresses.
 - Ticker spans carry static fallback text and each head has the .reveal noscript rule (`<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>` right after the stylesheet link); keep both on new pages.
 - No superlative or comparative claims about the firm's quality or experience in site copy (Florida Bar advertising rules).
+- Accessibility baseline: 4.5:1 text contrast; closed mobile drawer is visibility:hidden; moving content pauses on hover and focus; animations are disabled under prefers-reduced-motion (ACCESSIBILITY block at the end of styles.css). Keep all of these when adding sections.
 - Never attach a Google Ads conversion to a click handler (book_consultation_click etc. are clicks, not completions). Conversions fire only from the guarded scripts.js block on thank-you.html and booking-confirmed.html. Keep the data-conversion attributes on those two <body> tags.
 - Always test mobile responsiveness — breakpoints at 860px and 600px.
 - Every change plan ends with updating this file (and ARCHITECTURE.md for decisions).
