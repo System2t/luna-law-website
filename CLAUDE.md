@@ -36,7 +36,8 @@ DNS is hosted on **AWS Route 53**. The zone also contains **Microsoft 365 email 
 ├── booking-confirmed.html  Post-booking confirmation page; Calendly redirects here after a
 │                       completed booking; fires the Google Ads booking conversion
 │                       (<body data-conversion="booking">); noindex, not in sitemap, not in nav.
-├── 404.html            Custom 404 (Netlify serves automatically; not in sitemap).
+├── 404.html            Custom 404 (Netlify serves automatically; not in sitemap). Uses ROOT-RELATIVE
+│                       paths because Netlify serves it at whatever address was requested.
 ├── _redirects          Netlify redirects — see Redirects Strategy below.
 ├── robots.txt          Allows all search + AI crawlers; points to sitemap.
 ├── sitemap.xml         8 URLs: /, /faq.html, /about.html, /privacy-terms.html, /ask-luna/
@@ -146,6 +147,8 @@ The previous WordPress site on this domain was **hacked** and generated thousand
 - Make Payment → LawPay (new tab, gold text, GA event)
 - Book Consultation (CTA button) → Calendly (new tab, GA event)
 
+Footer legal links (all pages): Privacy Policy, Disclaimer, and Terms & Conditions all point to privacy-terms.html (root-relative `/privacy-terms.html` on ask-luna/ pages and 404.html). The Disclaimer link is never `#`.
+
 Laptop tier (861–1536px): compact sizing via the NAV: NO-WRAP + COMPACT LAPTOP TIER block at the end of styles.css; links never wrap. Between 861–1200px the 'Schedule a Consultation' text link is hidden because the Book Consultation CTA goes to the same Calendly page (its `<li>` carries `class="nav-schedule"` on all pages for this — keep it). Between 861–1000px the link gap is 8px and letter-spacing .04em so 7 links + CTA fit at 861px. Above 1536px the full-size nav applies. Any new nav item must be tested at 1280 and 1366px.
 
 ## Live Ticker Banner
@@ -165,6 +168,10 @@ Netlify handles submissions with no backend. Keep `data-netlify="true"`, `netlif
 - Preserve all GA `onclick` gtag handlers when touching links (see GA event rule).
 - Never remove the Super Lawyers embed assets or alter its script/CSS URLs.
 - Never add a catch-all redirect to `_redirects`.
+- Every page has exactly one <h1>.
+- 404.html uses root-relative paths because it is served at arbitrary addresses.
+- Ticker spans carry static fallback text and each head has the .reveal noscript rule (`<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>` right after the stylesheet link); keep both on new pages.
+- No superlative or comparative claims about the firm's quality or experience in site copy (Florida Bar advertising rules).
 - Never attach a Google Ads conversion to a click handler (book_consultation_click etc. are clicks, not completions). Conversions fire only from the guarded scripts.js block on thank-you.html and booking-confirmed.html. Keep the data-conversion attributes on those two <body> tags.
 - Always test mobile responsiveness — breakpoints at 860px and 600px.
 - Every change plan ends with updating this file (and ARCHITECTURE.md for decisions).
