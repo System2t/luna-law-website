@@ -187,3 +187,56 @@ document.querySelectorAll('.ig-lite').forEach(box => {
   };
   box.addEventListener('click', load);
 });
+
+// Google Ads: click-ID capture + guarded conversions (never fire on button clicks)
+(() => {
+  const DAY = 86400000;
+  const store = {
+    get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return undefined; } },
+    set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return false; } },
+    del(k){ try { localStorage.removeItem(k); } catch(e){} }
+  };
+  let storageOk = true;
+  try { localStorage.setItem('ll_t','1'); localStorage.removeItem('ll_t'); } catch(e){ storageOk = false; }
+
+  // 1. Capture ad click IDs from the landing URL, keep 90 days
+  const qs = new URLSearchParams(location.search);
+  const ids = {};
+  ['gclid','gbraid','wbraid'].forEach(k => { const v = qs.get(k); if (v) ids[k] = v.slice(0,200); });
+  if (Object.keys(ids).length) store.set('ll_click_ids', Object.assign(ids, {ts: Date.now()}));
+  let saved = store.get('ll_click_ids');
+  if (saved && Date.now() - saved.ts > 90 * DAY) { store.del('ll_click_ids'); saved = null; }
+
+  // 2. Contact form: fill hidden fields, flag a real submission
+  const form = document.querySelector('form[name="contact"]');
+  if (form) {
+    const fill = () => ['gclid','gbraid','wbraid'].forEach(k => { const i = form.querySelector('input[name="'+k+'"]'); if (i && saved && saved[k]) i.value = saved[k]; });
+    fill();
+    form.addEventListener('submit', () => { fill(); store.set('ll_form_sent', Date.now()); });
+  }
+
+  // 3. Calendly links: flag that a booking was started from this site
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href*="calendly.com/hernanlunalaw"]');
+    if (a) store.set('ll_booking_started', Date.now());
+  });
+
+  // 4. Fire the conversion once, only on the confirmation pages, only after the matching flag
+  const kind = document.body.dataset.conversion;
+  if (kind && typeof gtag === 'function') {
+    const cfg = {
+      contact: {flag: 'll_form_sent', maxAge: DAY, send_to: 'AW-18090866519/IHypCPvFmcgdENfusrJD'},
+      booking: {flag: 'll_booking_started', maxAge: 7 * DAY, send_to: 'AW-18090866519/VvPuCP7FmcgdENfusrJD', ga: 'booking_confirmed'}
+    }[kind];
+    if (cfg) {
+      const t = store.get(cfg.flag);
+      const ok = !storageOk || (typeof t === 'number' && Date.now() - t < cfg.maxAge); // if storage is blocked we cannot guard, so count rather than lose the lead
+      if (ok) {
+        gtag('event', 'conversion', {'send_to': cfg.send_to});
+        if (cfg.ga) gtag('event', cfg.ga, {'event_category': 'engagement', 'event_label': 'Calendly Booking Confirmed'});
+        store.del(cfg.flag); // a reload or a direct visit does not count again
+      }
+    }
+    if (kind === 'booking' && location.search) history.replaceState(null, '', location.pathname);
+  }
+})();
