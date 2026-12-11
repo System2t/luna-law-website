@@ -212,7 +212,11 @@ document.querySelectorAll('.ig-lite').forEach(box => {
   if (form) {
     const fill = () => ['gclid','gbraid','wbraid'].forEach(k => { const i = form.querySelector('input[name="'+k+'"]'); if (i && saved && saved[k]) i.value = saved[k]; });
     fill();
-    form.addEventListener('submit', () => { fill(); store.set('ll_form_sent', Date.now()); });
+    form.addEventListener('submit', () => {
+      fill(); store.set('ll_form_sent', Date.now());
+      // GA submit event lives here, not in an inline onsubmit: Netlify's form processing rewrites the <form> tag and breaks inline handlers on it
+      if (typeof gtag === 'function') gtag('event', 'contact_form_submit', {'event_category': 'engagement', 'event_label': 'Contact Form'});
+    });
   }
 
   // 3. Calendly links: flag that a booking was started from this site
