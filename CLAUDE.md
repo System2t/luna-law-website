@@ -35,6 +35,7 @@ DNS is hosted on **AWS Route 53**. The zone also contains **Microsoft 365 email 
 │                       (section.ins-contact#contact after Key takeaways), author box. Tables in an
 │                       article use the .ins-table-wrap (scroll wrapper, role="region", tabindex="0",
 │                       aria-label) + table.ins-table pattern; a table always goes inside the wrapper.
+│                       Two-column tables add .ins-table--narrow (no 560px minimum, so they fit phones).
 │                       Unlisted attorney-review drafts also live here (noindex, nofollow, not linked
 │                       anywhere); every one is logged in the Ask Luna Review Log section below.
 ├── thank-you.html      Post-contact thank-you page (not in sitemap). <body data-conversion="contact">:
@@ -163,10 +164,13 @@ Articles can go live UNLISTED for attorney review before they are published. The
 | ART-0004 | https://hlunalaw.com/ask-luna/divorce-lawyer-miami.html | Under Review/ART-0004-divorce-lawyer-miami.md | 2026-12-10 | Unlisted, awaiting attorney review |
 | ART-0005 | https://hlunalaw.com/ask-luna/family-law-attorney-miami.html | Under Review/ART-0005-family-law-attorney-miami.md | 2026-12-10 | Unlisted, awaiting attorney review |
 | ART-0006 | https://hlunalaw.com/ask-luna/uncontested-divorce-florida.html | Under Review/ART-0006-uncontested-divorce-miami.md | 2026-12-10 | Unlisted, awaiting attorney review |
+| ART-0007 | https://hlunalaw.com/ask-luna/child-custody-time-sharing-miami.html | Under Review/ART-0007-child-custody-time-sharing-miami.md | 2026-12-10 | Unlisted, awaiting attorney review |
 
 At publish time: ART-0005's sentence about choosing a divorce lawyer (section 'When a lawyer matters most') gets a link to ART-0004 only if ART-0004 is published.
 
 ART-0006's slug is uncontested-divorce-florida by owner decision; the source file's proposed slug (uncontested-divorce-miami) is not used. At publish time: link 'limited-scope arrangement' (section 'Can one lawyer handle it for both of us?') to ART-0004, and add ART-0004 and ART-0005 to its Keep reading list, each only if that article is published.
+
+At publish time for ART-0007: link 'paternity case' (section 'If the parents are not married') to ART-0005, and the uncontested-case mention (section 'Agreeing on a schedule') to ART-0006, each only if that article is published.
 
 ## Nav Items (must match across all pages: 7 root pages + every page in ask-luna/)
 - Home → `index.html` · Services → `index.html#services` · Practice Areas → `index.html#practice`

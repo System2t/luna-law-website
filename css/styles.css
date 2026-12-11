@@ -1144,6 +1144,7 @@ html{max-width:100vw;overflow-x:hidden}
 .ins-table td{vertical-align:top;font-size:.88rem;line-height:1.6;color:var(--text);padding:14px 16px;border-bottom:1px solid var(--rim)}
 .ins-table tbody tr:last-child td,.ins-table tbody tr:last-child th{border-bottom:0}
 .ins-table tbody th{vertical-align:top;background:none;font-size:.88rem;font-weight:600;letter-spacing:0;text-transform:none;line-height:1.6;color:var(--white)} /* row headers (th scope=row) read as normal text, not the column-label style */
+.ins-table--narrow{min-width:0} /* two-column tables fit phone widths without the 560px scroll minimum */
 .ins-body{min-width:0} /* lets the article body (a grid item) shrink below its widest table on one-column layouts, so the table scrolls inside .ins-table-wrap instead of being clipped */
 
 /* ===== ABOUT TEAM GRID (5 MEMBERS) ===== */
