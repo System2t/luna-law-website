@@ -237,6 +237,40 @@
       </ul>
     </section>
 
+    <section class="ins-contact reveal" id="contact" aria-labelledby="ct-h">
+      <div class="ins-contact-info">
+        <div class="s-label"><span class="s-label-bar" aria-hidden="true"></span><span class="s-label-text">Get In Touch</span></div>
+        <h2 id="ct-h">Schedule a Confidential Consultation</h2>
+        <h3 class="ins-contact-svc">Divorce &amp; Family Law Services</h3>
+        <p>From amicable uncontested divorces to high-stakes contested proceedings and criminal defense — we handle the full spectrum with precision, care, and a steady commitment to your case.</p>
+        <a class="ins-contact-phone" href="tel:+18008685862" onclick="gtag('event', 'phone_call_click', {'event_category': 'engagement', 'event_label': 'Phone Call'});">1-800-868-5862</a>
+        <a href="https://calendly.com/hernanlunalaw" onclick="gtag('event', 'book_consultation_click', {'event_category': 'engagement', 'event_label': 'Calendly Booking'});" target="_blank" rel="noopener noreferrer" class="btn-gold">Schedule a Consultation</a>
+        <p class="ins-contact-note">All consultations are strictly confidential.</p>
+      </div>
+      <div class="ins-contact-form">
+        <div class="msg-form-head">
+          <div class="s-label"><span class="s-label-bar" aria-hidden="true"></span><span class="s-label-text">Send a Message</span></div>
+          <p class="msg-form-intro">Tell us briefly about your situation. All messages are confidential and reviewed by our legal team.</p>
+        </div>
+        <form name="contact" method="POST" action="/thank-you.html" data-netlify="true" netlify-honeypot="bot-field" class="msg-form" onsubmit="gtag('event', 'contact_form_submit', {'event_category': 'engagement', 'event_label': 'Contact Form'});">
+          <input type="hidden" name="form-name" value="contact">
+          <input type="hidden" name="gclid"><input type="hidden" name="gbraid"><input type="hidden" name="wbraid">
+          <p class="msg-form-hp" aria-hidden="true"><label>Do not fill this out if you are human: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div class="msg-form-row">
+            <div class="msg-field"><label for="cf-name">Full Name</label><input id="cf-name" name="name" type="text" autocomplete="name" required></div>
+            <div class="msg-field"><label for="cf-phone">Phone</label><input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+          </div>
+          <div class="msg-field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="msg-field"><label for="cf-message">How can we help?</label><textarea id="cf-message" name="message" rows="5" required></textarea></div>
+          <div class="msg-consent"><input id="cf-sms" name="sms-consent" type="checkbox" value="yes"><label for="cf-sms">I agree to receive SMS text messages from Luna Law, PLLC regarding my inquiry. Message and data rates may apply. Reply STOP to opt out. See our <a href="/privacy-terms.html">SMS Privacy Statement</a>.</label></div>
+          <div class="msg-form-actions">
+            <button type="submit" class="btn-gold">Send Message</button>
+            <span class="msg-form-note">Confidential. We respond within 24 hours.</span>
+          </div>
+        </form>
+      </div>
+    </section>
+
     <section class="ins-author reveal" aria-labelledby="au-h">
       <img src="/assets/team/hernan-luna.jpg" alt="Hernan M. Luna, Esq., Founding Attorney at Luna Law, PLLC" width="96" height="96" loading="lazy" decoding="async">
       <div>

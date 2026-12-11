@@ -1126,6 +1126,16 @@ html{max-width:100vw;overflow-x:hidden}
 @media (max-width:1000px){.ins-layout{grid-template-columns:1fr;grid-template-areas:"side" "body"}.ins-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:860px){.ins-aside{gap:22px}}
 @media (max-width:600px){.ins-grid{grid-template-columns:1fr}.ig-lite{max-width:100%}.ig-lite.is-loaded{height:calc(110vw + 190px)}.ins-author{grid-template-columns:72px 1fr}.ins-author img{width:72px;height:72px}}
+/* Article contact block (after Key takeaways on every article): heading, service description, phone, Calendly, and the same Netlify "contact" form as the homepage */
+.ins-contact{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,64px);align-items:start;background:var(--surface);border:1px solid var(--rim);border-top:2px solid var(--gold);padding:clamp(26px,4vw,48px);scroll-margin-top:130px}
+.ins-contact h2{font-family:'Libre Baskerville',serif;font-size:clamp(1.3rem,2.4vw,1.75rem);font-weight:700;color:var(--white);line-height:1.3;margin:0 0 22px}
+.ins-contact-svc{font-family:'Libre Baskerville',serif;font-size:1.02rem;font-weight:700;color:var(--gold-lt);margin-bottom:10px}
+.ins-contact-info p{font-size:.9rem;line-height:1.85;color:var(--text);margin-bottom:24px}
+.ins-contact-phone{display:inline-block;font-family:'Libre Baskerville',serif;font-size:1.3rem;font-weight:700;color:var(--gold-lt);margin-bottom:20px}
+.ins-contact-info .btn-gold{display:flex;align-items:center;justify-content:center;width:100%;text-align:center}
+.ins-contact-info .ins-contact-note{font-size:.72rem;line-height:1.6;color:rgba(255,255,255,.5);text-align:center;margin:14px 0 0}
+.ins-contact-form .msg-form-head{margin-bottom:22px}
+@media (max-width:1000px){.ins-contact{grid-template-columns:1fr}}
 
 /* ===== ABOUT TEAM GRID (5 MEMBERS) ===== */
 .team-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px}
