@@ -1136,6 +1136,14 @@ html{max-width:100vw;overflow-x:hidden}
 .ins-contact-info .ins-contact-note{font-size:.72rem;line-height:1.6;color:rgba(255,255,255,.5);text-align:center;margin:14px 0 0}
 .ins-contact-form .msg-form-head{margin-bottom:22px}
 @media (max-width:1000px){.ins-contact{grid-template-columns:1fr}}
+/* Article tables: always inside .ins-table-wrap, which scrolls sideways on narrow screens so the page itself never does */
+.ins-table-wrap{overflow-x:auto;margin:0 0 20px;border:1px solid var(--rim);-webkit-overflow-scrolling:touch}
+.ins-table-wrap:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ins-table{width:100%;min-width:560px;border-collapse:collapse;font-family:'Outfit',sans-serif}
+.ins-table th{text-align:left;vertical-align:bottom;background:var(--surface);font-size:.64rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);padding:14px 16px;border-bottom:1px solid var(--rim)}
+.ins-table td{vertical-align:top;font-size:.88rem;line-height:1.6;color:var(--text);padding:14px 16px;border-bottom:1px solid var(--rim)}
+.ins-table tbody tr:last-child td{border-bottom:0}
+.ins-body{min-width:0} /* lets the article body (a grid item) shrink below its widest table on one-column layouts, so the table scrolls inside .ins-table-wrap instead of being clipped */
 
 /* ===== ABOUT TEAM GRID (5 MEMBERS) ===== */
 .team-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px}

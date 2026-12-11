@@ -32,7 +32,9 @@ DNS is hosted on **AWS Route 53**. The zone also contains **Microsoft 365 email 
 │                       article. Pages in this folder use ROOT-RELATIVE paths (/css/, /js/,
 │                       /assets/, /about.html). Each article: BlogPosting + BreadcrumbList
 │                       JSON-LD, short-answer box, .ig-lite reel facade, CTA, contact block
-│                       (section.ins-contact#contact after Key takeaways), author box.
+│                       (section.ins-contact#contact after Key takeaways), author box. Tables in an
+│                       article use the .ins-table-wrap (scroll wrapper, role="region", tabindex="0",
+│                       aria-label) + table.ins-table pattern; a table always goes inside the wrapper.
 │                       Unlisted attorney-review drafts also live here (noindex, nofollow, not linked
 │                       anywhere); every one is logged in the Ask Luna Review Log section below.
 ├── thank-you.html      Post-contact thank-you page (not in sitemap). <body data-conversion="contact">:
@@ -159,6 +161,9 @@ Articles can go live UNLISTED for attorney review before they are published. The
 | ID | Page (review URL) | Source file (EditorialOS - hLunaLaw/Articles/) | Went live unlisted | Status |
 |---|---|---|---|---|
 | ART-0004 | https://hlunalaw.com/ask-luna/divorce-lawyer-miami.html | Under Review/ART-0004-divorce-lawyer-miami.md | 2026-12-10 | Unlisted, awaiting attorney review |
+| ART-0005 | https://hlunalaw.com/ask-luna/family-law-attorney-miami.html | Under Review/ART-0005-family-law-attorney-miami.md | 2026-12-10 | Unlisted, awaiting attorney review |
+
+At publish time: ART-0005's sentence about choosing a divorce lawyer (section 'When a lawyer matters most') gets a link to ART-0004 only if ART-0004 is published.
 
 ## Nav Items (must match across all pages: 7 root pages + every page in ask-luna/)
 - Home → `index.html` · Services → `index.html#services` · Practice Areas → `index.html#practice`
