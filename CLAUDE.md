@@ -172,6 +172,7 @@ Articles can go live UNLISTED for attorney review before they are published. The
 | ART-0007 | https://hlunalaw.com/ask-luna/child-custody-time-sharing-miami.html | Under Review/ART-0007-child-custody-time-sharing-miami.md | 2026-12-10 | Unlisted, awaiting attorney review |
 | ART-0008 | https://hlunalaw.com/ask-luna/alimony-paternity-modification-miami.html | Under Review/ART-0008-alimony-paternity-modification-miami.md | 2026-12-10 | Unlisted, awaiting attorney review |
 | ART-0009 | https://hlunalaw.com/ask-luna/es/abogado-de-divorcio-miami.html | Under Review/ART-0009-abogado-de-divorcio-miami.md | 2026-12-10 | Unlisted, awaiting attorney review (Spanish) |
+| ART-0010 | https://hlunalaw.com/ask-luna/es/abogado-de-familia-miami.html | Under Review/ART-0010-abogado-de-familia-miami.md | 2026-12-11 | Unlisted, awaiting attorney review (Spanish) |
 
 At publish time: ART-0005's sentence about choosing a divorce lawyer (section 'When a lawyer matters most') gets a link to ART-0004 only if ART-0004 is published.
 
@@ -182,6 +183,8 @@ At publish time for ART-0007: link 'paternity case' (section 'If the parents are
 At publish time for ART-0008: add a link to ART-0007 in the section 'What establishing paternity does not do' (the source note names anchor text that is not in the section; confirm wording with the author), and add ART-0005 and ART-0007 to its Keep reading list, each only if that article is published.
 
 ART-0009 is the first Spanish article. Before it can be published the attorney must approve the Spanish disclaimer, the Spanish author box, and the Spanish legal terminology (source file note). Open decision for the owner: whether the Talk to Luna Law card, contact block, and form labels on Spanish articles get approved Spanish copy; they are English for now.
+
+ART-0010 uses the same Spanish disclaimer, author box, and terminology as ART-0009; the attorney's approval of those covers both. At publish time: link 'nuestro artículo sobre el abogado de divorcio en Miami' (section 'El idioma en estos casos') to ART-0009 only if ART-0009 is published.
 
 ## Nav Items (must match across all pages: 7 root pages + every page in ask-luna/ and ask-luna/es/)
 - Home → `index.html` · Services → `index.html#services` · Practice Areas → `index.html#practice`
