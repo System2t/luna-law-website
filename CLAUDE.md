@@ -165,12 +165,15 @@ Articles can go live UNLISTED for attorney review before they are published. The
 | ART-0005 | https://hlunalaw.com/ask-luna/family-law-attorney-miami.html | Under Review/ART-0005-family-law-attorney-miami.md | 2026-12-10 | Unlisted, awaiting attorney review |
 | ART-0006 | https://hlunalaw.com/ask-luna/uncontested-divorce-florida.html | Under Review/ART-0006-uncontested-divorce-miami.md | 2026-12-10 | Unlisted, awaiting attorney review |
 | ART-0007 | https://hlunalaw.com/ask-luna/child-custody-time-sharing-miami.html | Under Review/ART-0007-child-custody-time-sharing-miami.md | 2026-12-10 | Unlisted, awaiting attorney review |
+| ART-0008 | https://hlunalaw.com/ask-luna/alimony-paternity-modification-miami.html | Under Review/ART-0008-alimony-paternity-modification-miami.md | 2026-12-10 | Unlisted, awaiting attorney review |
 
 At publish time: ART-0005's sentence about choosing a divorce lawyer (section 'When a lawyer matters most') gets a link to ART-0004 only if ART-0004 is published.
 
 ART-0006's slug is uncontested-divorce-florida by owner decision; the source file's proposed slug (uncontested-divorce-miami) is not used. At publish time: link 'limited-scope arrangement' (section 'Can one lawyer handle it for both of us?') to ART-0004, and add ART-0004 and ART-0005 to its Keep reading list, each only if that article is published.
 
 At publish time for ART-0007: link 'paternity case' (section 'If the parents are not married') to ART-0005, and the uncontested-case mention (section 'Agreeing on a schedule') to ART-0006, each only if that article is published.
+
+At publish time for ART-0008: add a link to ART-0007 in the section 'What establishing paternity does not do' (the source note names anchor text that is not in the section; confirm wording with the author), and add ART-0005 and ART-0007 to its Keep reading list, each only if that article is published.
 
 ## Nav Items (must match across all pages: 7 root pages + every page in ask-luna/)
 - Home → `index.html` · Services → `index.html#services` · Practice Areas → `index.html#practice`
