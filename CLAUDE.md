@@ -32,6 +32,11 @@ DNS is hosted on **AWS Route 53**. The zone also contains **Microsoft 365 email 
 │                       article. Pages in this folder use ROOT-RELATIVE paths (/css/, /js/,
 │                       /assets/, /about.html). Each article: BlogPosting + BreadcrumbList
 │                       JSON-LD, short-answer box, .ig-lite reel facade, CTA, author box.
+│                       divorce-lawyer-miami.html — ART-0004, UNLISTED attorney-review copy (noindex,
+│                       nofollow; not in hub, sitemap, llms.txt, or any Keep reading list). To publish
+│                       after approval: set robots to index, follow; set the dates to the publish date;
+│                       add the hub card and Blog JSON-LD entry at the top; add to sitemap.xml and
+│                       llms.txt; cross-link from other articles.
 ├── thank-you.html      Post-contact thank-you page (not in sitemap). <body data-conversion="contact">:
 │                       fires the Google Ads contact-form conversion (see Google Ads row).
 ├── booking-confirmed.html  Post-booking confirmation page; Calendly redirects here after a
@@ -136,7 +141,7 @@ The previous WordPress site on this domain was **hacked** and generated thousand
 
 **Swap an image:** compress first (JPEG quality 82–85 for photos; PNG only when transparency is required; no spaces in filenames), place in `assets/`, update every referencing page, keep descriptive `alt` text, then delete the old file if truly unused (grep all HTML+CSS first).
 
-**Add an Ask Luna article:** copy an existing ask-luna/*.html → update title, description, canonical, og tags, both JSON-LD blocks (BlogPosting + BreadcrumbList), h1, short answer, body, takeaways, reel data-reel-id/title/link, reel cover poster (save the reel's cover as assets/ask-luna/reel-<slug>.jpg at 640x1138, JPEG 82, and update the .ig-lite-poster img src/alt), Keep reading links → add a card at the TOP of the ask-luna/index.html grid AND an entry at the top of its Blog JSON-LD blogPost array (hub is newest first) → add the URL to sitemap.xml and llms.txt → cross-link from the other articles' Keep reading lists where relevant. Reel ID = the code in the instagram.com/reel/<ID>/ URL. Copy must be approved by the firm owner before push.
+**Add an Ask Luna article:** copy an existing ask-luna/*.html → update title, description, canonical, og tags, both JSON-LD blocks (BlogPosting + BreadcrumbList), h1, short answer, body, takeaways, reel data-reel-id/title/link, reel cover poster (save the reel's cover as assets/ask-luna/reel-<slug>.jpg at 640x1138, JPEG 82, and update the .ig-lite-poster img src/alt), Keep reading links → add a card at the TOP of the ask-luna/index.html grid AND an entry at the top of its Blog JSON-LD blogPost array (hub is newest first) → add the URL to sitemap.xml and llms.txt → cross-link from the other articles' Keep reading lists where relevant. Reel ID = the code in the instagram.com/reel/<ID>/ URL. Copy must be approved by the firm owner before push. A draft may go live unlisted for attorney review using the noindex pattern above; it must not be linked or listed until the firm owner approves the copy.
 
 **Add a page:** copy structure of an existing page (about.html is the cleanest template) → link `css/styles.css` + `js/scripts.js` → include the GA gtag head snippet (one gtag.js load + both config lines, G-KQM1N2SDG9 and AW-18090866519) → include the footer with the Kept by Atlas corner globe (the a.kbg link + its inline script) as the last thing inside <footer> (copy it byte-for-byte from an existing page) → add to desktop nav (`.nav-links`) AND mobile drawer on ALL existing pages → add to sitemap.xml → consider llms.txt → commit.
 
