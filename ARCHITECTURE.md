@@ -9,6 +9,10 @@ Leadership wants a lite CMS: firm leadership logging in to edit designated conte
 
 ## Decisions
 
+### 2026-12-10 — Spanish articles live under /ask-luna/es/
+**Decision:** Spanish-language Ask Luna articles go in ask-luna/es/ with lang="es"; shared site chrome stays English and is marked lang="en". The first one (ART-0009) is an unlisted review draft.
+**Reason:** The owner chose an /es/ path for Spanish content. Keeping it inside Ask Luna keeps the article tooling, styles, and review log in one place. Chrome and the contact form are not translated because the form must stay identical to the homepage form for Netlify, and Spanish interface copy has not been approved by the firm. Marking language per region keeps the page correct for screen readers (WCAG 3.1.1 and 3.1.2).
+
 ### 2026-12-10 — Every Ask Luna article carries a contact block with the contact form
 **Decision:** Add a full-width contact section after Key takeaways on every article (published and unlisted): heading, a short service description, the phone number, the Calendly button, and the homepage Netlify contact form (same name="contact", identical fields). Service descriptions reuse the homepage's approved practice-area copy, matched to each article's topic, rather than new wording. The sidebar "Talk to Luna Law" card stays.
 **Reason:** The owner wants each article to work as a landing page: a reader who finishes an article should be able to call, book, or send a message without leaving it. Reusing the one Netlify form keeps a single submissions inbox, the existing notification emails, the ad click-ID capture, and the thank-you conversion working with no Netlify or Google Ads changes. Reusing approved copy avoids new marketing text needing Bar review.

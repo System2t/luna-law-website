@@ -36,6 +36,11 @@ DNS is hosted on **AWS Route 53**. The zone also contains **Microsoft 365 email 
 │                       article use the .ins-table-wrap (scroll wrapper, role="region", tabindex="0",
 │                       aria-label) + table.ins-table pattern; a table always goes inside the wrapper.
 │                       Two-column tables add .ins-table--narrow (no 560px minimum, so they fit phones).
+│   ask-luna/es/        Spanish-language articles. Pattern: <html lang="es">; article text Spanish; site
+│                       chrome (header, drawer, ticker, aside card, contact block, footer) stays English
+│                       and carries lang="en"; English terms inside Spanish text use <em lang="en">;
+│                       BlogPosting has inLanguage "es"; no hreflang unless a true translation exists;
+│                       no index.html in the folder yet.
 │                       Unlisted attorney-review drafts also live here (noindex, nofollow, not linked
 │                       anywhere); every one is logged in the Ask Luna Review Log section below.
 ├── thank-you.html      Post-contact thank-you page (not in sitemap). <body data-conversion="contact">:
@@ -136,7 +141,7 @@ The previous WordPress site on this domain was **hacked** and generated thousand
 - JSON-LD: index.html has LocalBusiness/Attorney schema; faq.html has FAQPage schema — update the FAQ schema whenever FAQ content changes. index.html and about.html carry VideoObject schema for the intro video (h54zNLlksV0, uploaded 2026-09-19, PT39S). If the featured video is ever swapped, update name/description/uploadDate/duration/thumbnailUrl in BOTH pages — never guess uploadDate; read it from the YouTube watch page ('uploadDate' in page source).
 
 ## How to Make Common Changes
-**Edit page text:** edit the HTML in place. If it's a practice-area tab description, edit the `pdata` array in `js/scripts.js` instead. If firm facts changed (phone/hours/address), also update: footer on all pages (7 root pages + every page in ask-luna/), JSON-LD in index.html, llms.txt, and privacy-terms.html where referenced.
+**Edit page text:** edit the HTML in place. If it's a practice-area tab description, edit the `pdata` array in `js/scripts.js` instead. If firm facts changed (phone/hours/address), also update: footer on all pages (7 root pages + every page in ask-luna/ and ask-luna/es/), JSON-LD in index.html, llms.txt, and privacy-terms.html where referenced.
 
 **Edit a FAQ:** FAQ content lives in two places. (1) faq.html holds the full Q&A as static markup AND the FAQPage JSON-LD in its <head> — edit both so every visible question/answer matches its schema entry exactly (currently 30 and 30). (2) index.html holds a short 6-question accordion (#faq-acc) with no schema — if an edited question also appears there, update its answer so the two pages don't contradict each other. Bump `lastmod` in sitemap.xml for whichever page(s) changed.
 
@@ -149,7 +154,7 @@ The previous WordPress site on this domain was **hacked** and generated thousand
 **Add/remove a nav item:** update `.nav-links`, the mobile drawer, and the footer links in all pages (7 root pages: index, about, faq, privacy-terms, thank-you, booking-confirmed, 404 + every page in ask-luna/, which use root-relative hrefs). Calendly/LawPay/tel links get their GA onclick handlers.
 
 ## Ask Luna Review Log (unlisted drafts)
-Articles can go live UNLISTED for attorney review before they are published. The table below is the record of every one and must always match what is in ask-luna/.
+Articles can go live UNLISTED for attorney review before they are published. The table below is the record of every one and must always match what is in ask-luna/ (including ask-luna/es/).
 
 **Unlisted draft rules:** built like a normal article, except: `<meta name="robots" content="noindex, nofollow">`; no hub card, no hub Blog JSON-LD entry, no sitemap.xml or llms.txt entry, not in nav/footer, not in any other article's Keep reading list, not linked from any page. If the article has no reel, remove the reel block from the aside (keep the Talk to Luna Law card) and the BlogPosting sameAs. Article text is copied verbatim from the EditorialOS source file. Drafts carry the same contact block as published articles.
 
@@ -166,6 +171,7 @@ Articles can go live UNLISTED for attorney review before they are published. The
 | ART-0006 | https://hlunalaw.com/ask-luna/uncontested-divorce-florida.html | Under Review/ART-0006-uncontested-divorce-miami.md | 2026-12-10 | Unlisted, awaiting attorney review |
 | ART-0007 | https://hlunalaw.com/ask-luna/child-custody-time-sharing-miami.html | Under Review/ART-0007-child-custody-time-sharing-miami.md | 2026-12-10 | Unlisted, awaiting attorney review |
 | ART-0008 | https://hlunalaw.com/ask-luna/alimony-paternity-modification-miami.html | Under Review/ART-0008-alimony-paternity-modification-miami.md | 2026-12-10 | Unlisted, awaiting attorney review |
+| ART-0009 | https://hlunalaw.com/ask-luna/es/abogado-de-divorcio-miami.html | Under Review/ART-0009-abogado-de-divorcio-miami.md | 2026-12-10 | Unlisted, awaiting attorney review (Spanish) |
 
 At publish time: ART-0005's sentence about choosing a divorce lawyer (section 'When a lawyer matters most') gets a link to ART-0004 only if ART-0004 is published.
 
@@ -175,7 +181,9 @@ At publish time for ART-0007: link 'paternity case' (section 'If the parents are
 
 At publish time for ART-0008: add a link to ART-0007 in the section 'What establishing paternity does not do' (the source note names anchor text that is not in the section; confirm wording with the author), and add ART-0005 and ART-0007 to its Keep reading list, each only if that article is published.
 
-## Nav Items (must match across all pages: 7 root pages + every page in ask-luna/)
+ART-0009 is the first Spanish article. Before it can be published the attorney must approve the Spanish disclaimer, the Spanish author box, and the Spanish legal terminology (source file note). Open decision for the owner: whether the Talk to Luna Law card, contact block, and form labels on Spanish articles get approved Spanish copy; they are English for now.
+
+## Nav Items (must match across all pages: 7 root pages + every page in ask-luna/ and ask-luna/es/)
 - Home → `index.html` · Services → `index.html#services` · Practice Areas → `index.html#practice`
 - About Luna Law → `about.html` · FAQ → `faq.html`
 - Ask Luna → `ask-luna/` (root-relative `/ask-luna/` on pages inside ask-luna/)
@@ -183,12 +191,12 @@ At publish time for ART-0008: add a link to ART-0007 in the section 'What establ
 - Make Payment → LawPay (new tab, gold text, GA event)
 - Book Consultation (CTA button) → Calendly (new tab, GA event)
 
-Footer legal links (all pages): Privacy Policy, Disclaimer, and Terms & Conditions all point to privacy-terms.html (root-relative `/privacy-terms.html` on ask-luna/ pages and 404.html). The Disclaimer link is never `#`.
+Footer legal links (all pages): Privacy Policy, Disclaimer, and Terms & Conditions all point to privacy-terms.html (root-relative `/privacy-terms.html` on ask-luna/ and ask-luna/es/ pages and 404.html). The Disclaimer link is never `#`.
 
 Laptop tier (861–1536px): compact sizing via the NAV: NO-WRAP + COMPACT LAPTOP TIER block at the end of styles.css; links never wrap. Between 861–1200px the 'Schedule a Consultation' text link is hidden because the Book Consultation CTA goes to the same Calendly page (its `<li>` carries `class="nav-schedule"` on all pages for this — keep it). Between 861–1000px the link gap is 8px and letter-spacing .04em so 7 links + CTA fit at 861px. Above 1536px the full-size nav applies. Any new nav item must be tested at 1280 and 1366px.
 
 ## Live Ticker Banner
-A fixed gold "breaking news" ticker sits directly below the nav on all pages (7 root pages: index, about, faq, privacy-terms, thank-you, booking-confirmed, 404 + every page in ask-luna/), scrolling right-to-left continuously. It links to https://www.youtube.com/@UnoNextLatino (new tab, GA event `watch_live_click`) and shows a live countdown to the next Thursday 12:00 PM America/New_York (EST/EDT handled automatically). During Thursday 12:00–12:59 PM ET it switches to a red LIVE NOW state. Styles live in the `LIVE TICKER BANNER` block at the end of `css/styles.css`; countdown/live-state logic lives in the `Live ticker countdown` block at the end of `js/scripts.js`. **Editing rule:** any new page must include the ticker markup (right after `</header>`, before `<main>`) — the site-wide `body{padding-top:102px}` (98px at ≤600px) reserves space for the fixed nav (68px) + ticker (34px / 30px mobile) and depends on every page having it.
+A fixed gold "breaking news" ticker sits directly below the nav on all pages (7 root pages: index, about, faq, privacy-terms, thank-you, booking-confirmed, 404 + every page in ask-luna/ and ask-luna/es/), scrolling right-to-left continuously. It links to https://www.youtube.com/@UnoNextLatino (new tab, GA event `watch_live_click`) and shows a live countdown to the next Thursday 12:00 PM America/New_York (EST/EDT handled automatically). During Thursday 12:00–12:59 PM ET it switches to a red LIVE NOW state. Styles live in the `LIVE TICKER BANNER` block at the end of `css/styles.css`; countdown/live-state logic lives in the `Live ticker countdown` block at the end of `js/scripts.js`. **Editing rule:** any new page must include the ticker markup (right after `</header>`, before `<main>`) — the site-wide `body{padding-top:102px}` (98px at ≤600px) reserves space for the fixed nav (68px) + ticker (34px / 30px mobile) and depends on every page having it.
 
 ## Contact Form
 Netlify handles submissions with no backend. Keep `data-netlify="true"`, `netlify-honeypot="bot-field"`, the hidden `form-name` input, and `name="contact"` — removing any breaks capture. The SMS consent checkbox exists because privacy-terms.html carries the SMS Privacy Statement; keep them in sync. Spam: honeypot + Netlify's built-in filtering; if spam rises, add `data-netlify-recaptcha="true"` + `<div data-netlify-recaptcha="true"></div>`. Layout quirk: the `#contact-form` section has no `.section-wrap` (`.contact-form-grid` and `#message-form` sit directly in it), so its side gutter above 860px comes from an `#contact-form` padding rule in the CONTACT MESSAGE FORM block of styles.css that mirrors `.section-wrap`'s `clamp(28px,7vw,90px)`. Google Ads click IDs: the three hidden inputs `gclid`, `gbraid`, `wbraid` (right after the form-name input) must stay in the static form markup so Netlify registers the fields; scripts.js fills them from localStorage.
@@ -218,7 +226,7 @@ Netlify handles submissions with no backend. Keep `data-netlify="true"`, `netlif
 - Third-party widget scripts (Elfsight) load on scroll via scripts.js — never add their <script> tags directly to the HTML.
 - Video embeds use the .yt-lite click-to-play facade (data-video-id) — never place a raw YouTube <iframe> in HTML.
 - Instagram reel embeds use the .ig-lite facade (data-reel-id) — never place a raw Instagram iframe or embed.js script in HTML.
-- Pages inside subfolders (ask-luna/) use root-relative paths and must be tested over HTTP, not file://.
+- Pages inside subfolders (ask-luna/, ask-luna/es/) use root-relative paths and must be tested over HTTP, not file://.
 - Every page carries the Kept by Atlas corner globe: the `<a class="kbg">` link followed by its small inline `<script>` (the script finds the link as its previous sibling, so the two must stay together and inline; this is the one approved exception to the no-inline-scripts rule), as the LAST thing inside the full-width `<footer>`. Its CSS is the KEPT BY ATLAS CORNER GLOBE block at the end of styles.css. All of it is a third-party block copied byte for byte from atlaskept.com/kept-by-atlas-globe/: never restyle, rename, resize, move, or rewrite its markup, SVG path, script, or CSS. It occupies a ~56px square in the footer's bottom-left corner; `.footer` needs position:relative and keeps padding-bottom:72px (rule just above the globe block) so no footer text runs into that square. Never put anything else in that corner. Any new page must include it. One credit only.
 
 ## End-of-Task Report (required)
